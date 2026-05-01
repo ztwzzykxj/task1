@@ -1,0 +1,42 @@
+.blanko {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 130px);
+}
+
+.blanko-grid {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 600px;
+}
+
+.blanko-box {
+  width: 50px;
+  height: 50px;
+  border: 1px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5em;
+  background-color: #fff;
+}
+
+.blanko-input {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  font-size: 1.5em;
+  border: none;
+  text-transform: uppercase;
+}
+
+.blanko-reset {
+  margin-top: 30px;
+  padding: 10px 20px;
+  font-size: 1em;
+  cursor: pointer;
+}

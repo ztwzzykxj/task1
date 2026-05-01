@@ -1,0 +1,24 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 130px);
+  text-align: center;
+}
+
+.dashboard-title {
+  color: red;
+  font-size: 2em;
+  margin-bottom: 20px;
+}
+
+.dashboard-score {
+  font-size: 1.5em;
+}
+
+.dashboard-score button {
+  margin-left: 10px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
