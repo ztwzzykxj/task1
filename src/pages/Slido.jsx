@@ -2,28 +2,32 @@ import { useState, useEffect, useCallback } from 'react';
 
 const SOLVED_STATE = [1, 2, 3, 4, 5, 6, 7, 8, 0];
 
+function generateGrid() {
+  const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+  let shuffled;
+  do {
+    shuffled = [...numbers].sort(() => Math.random() - 0.5);
+  } while (isSolved(shuffled));
+  return shuffled;
+}
+
+function isSolved(arr) {
+  return arr.every((val, idx) => val === SOLVED_STATE[idx]);
+}
+
 function Slido() {
-  const [grid, setGrid] = useState([]);
+  const [grid, setGrid] = useState(() => generateGrid());
   const [isActive, setIsActive] = useState(false);
   const [moveCount, setMoveCount] = useState(0);
 
   const initGame = useCallback(() => {
-    const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 0];
-    let shuffled;
-    do {
-      shuffled = [...numbers].sort(() => Math.random() - 0.5);
-    } while (isSolved(shuffled));
-    setGrid(shuffled);
+    setGrid(generateGrid());
     setIsActive(false);
     setMoveCount(0);
   }, []);
 
-  const isSolved = (arr) => {
-    return arr.every((val, idx) => val === SOLVED_STATE[idx]);
-  };
-
   useEffect(() => {
-    initGame();
+    setTimeout(() => initGame(), 0);
   }, [initGame]);
 
   useEffect(() => {
@@ -33,7 +37,7 @@ function Slido() {
       const wins = parseInt(localStorage.getItem('gamesWon') || '0', 10);
       localStorage.setItem('gamesWon', (wins + 1).toString());
       alert('Correct!');
-      initGame();
+      setTimeout(() => initGame(), 0);
     }
   }, [grid, isActive, moveCount, initGame]);
 

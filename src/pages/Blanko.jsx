@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 const strs = [
   'the fat cats',
@@ -10,33 +10,35 @@ const strs = [
   'barack obama',
 ];
 
+function generateBoxes() {
+  const str = strs[Math.floor(Math.random() * strs.length)];
+  const chars = str.split('');
+  
+  const nonSpaceIndices = chars.map((c, i) => c !== ' ' ? i : -1).filter(i => i !== -1);
+  const shuffled = nonSpaceIndices.sort(() => Math.random() - 0.5).slice(0, 3).sort((a, b) => a - b);
+  
+  return chars.map((char, i) => {
+    if (shuffled.includes(i)) {
+      return { type: 'input', original: char, index: shuffled.indexOf(i) };
+    }
+    return { type: 'text', value: char };
+  });
+}
+
 function Blanko() {
-  const [boxes, setBoxes] = useState([]);
+  const [boxes, setBoxes] = useState(() => generateBoxes());
   const [inputValues, setInputValues] = useState(['', '', '']);
   const [correctCount, setCorrectCount] = useState(0);
 
-  const initGame = () => {
-    const str = strs[Math.floor(Math.random() * strs.length)];
-    const chars = str.split('');
-    
-    const nonSpaceIndices = chars.map((c, i) => c !== ' ' ? i : -1).filter(i => i !== -1);
-    const shuffled = nonSpaceIndices.sort(() => Math.random() - 0.5).slice(0, 3).sort((a, b) => a - b);
-    
-    const newBoxes = chars.map((char, i) => {
-      if (shuffled.includes(i)) {
-        return { type: 'input', original: char, index: shuffled.indexOf(i) };
-      }
-      return { type: 'text', value: char };
-    });
-    
-    setBoxes(newBoxes);
+  const initGame = useCallback(() => {
+    setBoxes(generateBoxes());
     setInputValues(['', '', '']);
     setCorrectCount(0);
-  };
+  }, []);
 
   useEffect(() => {
-    initGame();
-  }, []);
+    setTimeout(() => initGame(), 0);
+  }, [initGame]);
 
   const handleInput = (inputIndex, value) => {
     if (value.length > 1) return;

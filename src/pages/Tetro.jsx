@@ -31,7 +31,6 @@ function Tetro() {
     if (!currentShape) return;
 
     const newBoard = board.map(row => [...row]);
-    let locked = false;
     let lockedAboveRow8 = false;
 
     for (const [dr, dc] of currentShape.cells) {
